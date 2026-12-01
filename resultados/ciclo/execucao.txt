@@ -1,0 +1,44 @@
+========================================================================
+Grupo 8 – Ordenação Topológica | MidWest Logistics S/A
+========================================================================
+Cenário: ciclo  (8 atividades, 8 dependências)
+Arquivos: dados\ciclo\atividades.csv | dados\ciclo\dependencias.csv
+
+--- Algoritmo de Kahn ---
+Passo a passo:
+  Graus de entrada: A1=0, A2=1, A3=2, A4=1, A5=0, A6=2, A7=1, A8=1
+  Fila inicial (grau 0): [A1, A5]
+    1. executa A1; libera: A2; fila: [A5, A2]
+    2. executa A5; libera: -; fila: [A2]
+    3. executa A2; libera: -; fila: []
+  Fila vazia com 5 atividade(s) ainda bloqueada(s): A3 (grau 1), A4 (grau 1), A6 (grau 1), A7 (grau 1), A8 (grau 1)
+
+RESULTADO: NÃO existe ordenação topológica válida — há dependência circular.
+Atividades executadas antes do bloqueio: A1, A5, A2
+Atividades bloqueadas (grau de entrada nunca chegou a 0): A3, A4, A6, A7, A8
+Ciclo encontrado: A3 -> A4 -> A6 -> A7 -> A3
+  (Armazenamento -> Separacao de pedidos -> Carregamento -> Despacho -> Armazenamento)
+Tempo de execução: 0.056 ms
+
+--- Busca em profundidade (DFS) ---
+Passo a passo:
+  Nova busca a partir de A1
+    A1 -> A2: visita A2
+      A2 -> A3: visita A3
+        A3 -> A4: visita A4
+          A4 -> A6: visita A6
+            A6 -> A7: visita A7
+              A7 -> A8: visita A8
+              A8 finalizado (posição 1)
+              A7 -> A3: A3 ainda está em processamento => aresta de retorno, CICLO A3 -> A4 -> A6 -> A7 -> A3
+
+RESULTADO: NÃO existe ordenação topológica válida — há dependência circular.
+Aresta de retorno detectada: A7 -> A3 (A3 ainda estava em processamento).
+Ciclo encontrado: A3 -> A4 -> A6 -> A7 -> A3
+  (Armazenamento -> Separacao de pedidos -> Carregamento -> Despacho -> Armazenamento)
+Tempo de execução: 0.006 ms
+
+--- Comparação ---
+Os dois algoritmos detectaram a dependência circular.
+Tempo: Kahn 0.056 ms | DFS 0.006 ms (ambos O(V + E))
+

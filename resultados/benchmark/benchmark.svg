@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80" y="30" font-size="18" font-weight="bold">Tempo de execução x tamanho do grafo (V + E)</text>
+<line x1="80" y1="390.0" x2="730" y2="390.0" stroke="#e0e0e0"/>
+<text x="72" y="394.0" font-size="11" text-anchor="end">0</text>
+<text x="80.0" y="408" font-size="11" text-anchor="middle">0k</text>
+<line x1="80" y1="324.0" x2="730" y2="324.0" stroke="#e0e0e0"/>
+<text x="72" y="328.0" font-size="11" text-anchor="end">89</text>
+<text x="210.0" y="408" font-size="11" text-anchor="middle">84k</text>
+<line x1="80" y1="258.0" x2="730" y2="258.0" stroke="#e0e0e0"/>
+<text x="72" y="262.0" font-size="11" text-anchor="end">179</text>
+<text x="340.0" y="408" font-size="11" text-anchor="middle">168k</text>
+<line x1="80" y1="192.0" x2="730" y2="192.0" stroke="#e0e0e0"/>
+<text x="72" y="196.0" font-size="11" text-anchor="end">268</text>
+<text x="470.0" y="408" font-size="11" text-anchor="middle">252k</text>
+<line x1="80" y1="126.0" x2="730" y2="126.0" stroke="#e0e0e0"/>
+<text x="72" y="130.0" font-size="11" text-anchor="end">358</text>
+<text x="600.0" y="408" font-size="11" text-anchor="middle">336k</text>
+<line x1="80" y1="60.0" x2="730" y2="60.0" stroke="#e0e0e0"/>
+<text x="72" y="64.0" font-size="11" text-anchor="end">447</text>
+<text x="730.0" y="408" font-size="11" text-anchor="middle">420k</text>
+<line x1="80" y1="390" x2="730" y2="390" stroke="#444"/>
+<line x1="80" y1="60" x2="80" y2="390" stroke="#444"/>
+<text x="405.0" y="440" font-size="12" text-anchor="middle">V + E (vértices + arestas)</text>
+<text x="20" y="225.0" font-size="12" text-anchor="middle" transform="rotate(-90 20 225.0)">tempo (ms)</text>
+<polyline points="86.19047619047619,389.2645586311321 110.95238095238095,385.9580260510213 141.9047619047619,380.26573939178184 234.76190476190476,357.7136808697308 389.5238095238095,286.39358956831416 699.047619047619,103.04347826086956" fill="none" stroke="#2b5fb4" stroke-width="2.5"/>
+<circle cx="86.19047619047619" cy="389.2645586311321" r="4" fill="#2b5fb4"/>
+<circle cx="110.95238095238095" cy="385.9580260510213" r="4" fill="#2b5fb4"/>
+<circle cx="141.9047619047619" cy="380.26573939178184" r="4" fill="#2b5fb4"/>
+<circle cx="234.76190476190476" cy="357.7136808697308" r="4" fill="#2b5fb4"/>
+<circle cx="389.5238095238095" cy="286.39358956831416" r="4" fill="#2b5fb4"/>
+<circle cx="699.047619047619" cy="103.04347826086956" r="4" fill="#2b5fb4"/>
+<rect x="100" y="61" width="14" height="4" fill="#2b5fb4"/>
+<text x="120" y="66" font-size="12">Kahn</text>
+<polyline points="86.19047619047619,389.4233135450946 110.95238095238095,387.1741625314685 141.9047619047619,378.54897113614146 234.76190476190476,364.5778003124977 389.5238095238095,322.59487871639215 699.047619047619,222.2831865456385" fill="none" stroke="#e8710a" stroke-width="2.5"/>
+<circle cx="86.19047619047619" cy="389.4233135450946" r="4" fill="#e8710a"/>
+<circle cx="110.95238095238095" cy="387.1741625314685" r="4" fill="#e8710a"/>
+<circle cx="141.9047619047619" cy="378.54897113614146" r="4" fill="#e8710a"/>
+<circle cx="234.76190476190476" cy="364.5778003124977" r="4" fill="#e8710a"/>
+<circle cx="389.5238095238095" cy="322.59487871639215" r="4" fill="#e8710a"/>
+<circle cx="699.047619047619" cy="222.2831865456385" r="4" fill="#e8710a"/>
+<rect x="100" y="81" width="14" height="4" fill="#e8710a"/>
+<text x="120" y="86" font-size="12">DFS</text>
+</svg>

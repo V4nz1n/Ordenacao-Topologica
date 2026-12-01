@@ -1,0 +1,25 @@
+posicao,id,atividade,etapa_paralela
+1,M01,Agendamento da recepcao,1
+2,M09,Recebimento do pedido do cliente,1
+3,M02,Chegada do veiculo ao CD,2
+4,M10,Analise de credito,2
+5,M03,Descarga da mercadoria,3
+6,M11,Liberacao do pedido,3
+7,M04,Conferencia fisica,4
+8,M05,Conferencia fiscal (NF-e de entrada),4
+9,M16,Roteirizacao,4
+10,M06,Registro no WMS,5
+11,M17,Alocacao de veiculo e motorista,5
+12,M07,Etiquetagem,6
+13,M08,Armazenamento,7
+14,M12,Separacao (picking),8
+15,M13,Conferencia da separacao,9
+16,M14,Embalagem,10
+17,M15,Emissao da NF-e de saida,11
+18,M18,Carregamento,11
+19,M19,Emissao do MDF-e,12
+20,M20,Despacho,13
+21,M21,Rastreamento em transito,14
+22,M22,Entrega ao cliente,15
+23,M23,Comprovante de entrega,16
+24,M24,Faturamento e baixa do pedido,17

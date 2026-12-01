@@ -1,0 +1,9 @@
+posicao,id,atividade,etapa_paralela
+1,A1,Recebimento da mercadoria,1
+2,A5,Emissao de documentos,1
+3,A2,Conferencia,2
+4,A3,Armazenamento,3
+5,A4,Separacao de pedidos,4
+6,A6,Carregamento,5
+7,A7,Despacho,6
+8,A8,Entrega ao cliente,7

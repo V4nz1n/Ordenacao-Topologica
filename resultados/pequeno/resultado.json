@@ -1,0 +1,67 @@
+{
+  "cenario": "pequeno",
+  "atividades": 8,
+  "dependencias": 7,
+  "resultados": {
+    "kahn": {
+      "ordem_valida": true,
+      "ordem": [
+        "A1",
+        "A5",
+        "A2",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A8"
+      ],
+      "tem_ciclo": false,
+      "ciclo": [],
+      "bloqueadas": [],
+      "aresta_retorno": null,
+      "tempo_ms": 0.0336
+    },
+    "dfs": {
+      "ordem_valida": true,
+      "ordem": [
+        "A5",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6",
+        "A7",
+        "A8"
+      ],
+      "tem_ciclo": false,
+      "ciclo": [],
+      "bloqueadas": [],
+      "aresta_retorno": null,
+      "tempo_ms": 0.017
+    }
+  },
+  "etapas_paralelas": [
+    [
+      "A1",
+      "A5"
+    ],
+    [
+      "A2"
+    ],
+    [
+      "A3"
+    ],
+    [
+      "A4"
+    ],
+    [
+      "A6"
+    ],
+    [
+      "A7"
+    ],
+    [
+      "A8"
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+id,atividade
+M01,Agendamento da recepcao
+M02,Chegada do veiculo ao CD
+M03,Descarga da mercadoria
+M04,Conferencia fisica
+M05,Conferencia fiscal (NF-e de entrada)
+M06,Registro no WMS
+M07,Etiquetagem
+M08,Armazenamento
+M09,Recebimento do pedido do cliente
+M10,Analise de credito
+M11,Liberacao do pedido
+M12,Separacao (picking)
+M13,Conferencia da separacao
+M14,Embalagem
+M15,Emissao da NF-e de saida
+M16,Roteirizacao
+M17,Alocacao de veiculo e motorista
+M18,Carregamento
+M19,Emissao do MDF-e
+M20,Despacho
+M21,Rastreamento em transito
+M22,Entrega ao cliente
+M23,Comprovante de entrega
+M24,Faturamento e baixa do pedido

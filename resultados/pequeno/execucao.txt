@@ -1,0 +1,81 @@
+========================================================================
+Grupo 8 – Ordenação Topológica | MidWest Logistics S/A
+========================================================================
+Cenário: pequeno  (8 atividades, 7 dependências)
+Arquivos: dados\pequeno\atividades.csv | dados\pequeno\dependencias.csv
+
+--- Algoritmo de Kahn ---
+Passo a passo:
+  Graus de entrada: A1=0, A2=1, A3=1, A4=1, A5=0, A6=2, A7=1, A8=1
+  Fila inicial (grau 0): [A1, A5]
+    1. executa A1; libera: A2; fila: [A5, A2]
+    2. executa A5; libera: -; fila: [A2]
+    3. executa A2; libera: A3; fila: [A3]
+    4. executa A3; libera: A4; fila: [A4]
+    5. executa A4; libera: A6; fila: [A6]
+    6. executa A6; libera: A7; fila: [A7]
+    7. executa A7; libera: A8; fila: [A8]
+    8. executa A8; libera: -; fila: []
+
+Sequência válida de execução:
+  Pos  ID  Atividade
+    1  A1  Recebimento da mercadoria
+    2  A5  Emissao de documentos
+    3  A2  Conferencia
+    4  A3  Armazenamento
+    5  A4  Separacao de pedidos
+    6  A6  Carregamento
+    7  A7  Despacho
+    8  A8  Entrega ao cliente
+Verificação: 7/7 dependências respeitadas — ordem VÁLIDA.
+Tempo de execução: 0.034 ms
+
+--- Busca em profundidade (DFS) ---
+Passo a passo:
+  Nova busca a partir de A1
+    A1 -> A2: visita A2
+      A2 -> A3: visita A3
+        A3 -> A4: visita A4
+          A4 -> A6: visita A6
+            A6 -> A7: visita A7
+              A7 -> A8: visita A8
+              A8 finalizado (posição 1)
+            A7 finalizado (posição 2)
+          A6 finalizado (posição 3)
+        A4 finalizado (posição 4)
+      A3 finalizado (posição 5)
+    A2 finalizado (posição 6)
+  A1 finalizado (posição 7)
+  Nova busca a partir de A5
+  A5 finalizado (posição 8)
+  Ordem topológica = ordem de finalização invertida
+
+Sequência válida de execução:
+  Pos  ID  Atividade
+    1  A5  Emissao de documentos
+    2  A1  Recebimento da mercadoria
+    3  A2  Conferencia
+    4  A3  Armazenamento
+    5  A4  Separacao de pedidos
+    6  A6  Carregamento
+    7  A7  Despacho
+    8  A8  Entrega ao cliente
+Verificação: 7/7 dependências respeitadas — ordem VÁLIDA.
+Tempo de execução: 0.017 ms
+
+--- Comparação ---
+Kahn: A1 -> A5 -> A2 -> A3 -> A4 -> A6 -> A7 -> A8
+DFS : A5 -> A1 -> A2 -> A3 -> A4 -> A6 -> A7 -> A8
+As ordens são diferentes, mas ambas são válidas: um DAG pode ter várias ordenações topológicas.
+Tempo: Kahn 0.034 ms | DFS 0.017 ms (ambos O(V + E))
+
+--- Etapas paralelas (atividades na mesma etapa podem ocorrer ao mesmo tempo) ---
+  Etapa  1: A1 (Recebimento da mercadoria), A5 (Emissao de documentos)
+  Etapa  2: A2 (Conferencia)
+  Etapa  3: A3 (Armazenamento)
+  Etapa  4: A4 (Separacao de pedidos)
+  Etapa  5: A6 (Carregamento)
+  Etapa  6: A7 (Despacho)
+  Etapa  7: A8 (Entrega ao cliente)
+Número mínimo de etapas sequenciais: 7
+

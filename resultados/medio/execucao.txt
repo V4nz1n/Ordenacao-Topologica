@@ -1,0 +1,171 @@
+========================================================================
+Grupo 8 – Ordenação Topológica | MidWest Logistics S/A
+========================================================================
+Cenário: medio  (24 atividades, 28 dependências)
+Arquivos: dados\medio\atividades.csv | dados\medio\dependencias.csv
+
+--- Algoritmo de Kahn ---
+Passo a passo:
+  Graus de entrada: M01=0, M02=1, M03=1, M04=1, M05=1, M06=2, M07=1, M08=1, M09=0, M10=1, M11=1, M12=2, M13=1, M14=1, M15=2, M16=1, M17=1, M18=2, M19=2, M20=1, M21=1, M22=1, M23=1, M24=2
+  Fila inicial (grau 0): [M01, M09]
+    1. executa M01; libera: M02; fila: [M09, M02]
+    2. executa M09; libera: M10; fila: [M02, M10]
+    3. executa M02; libera: M03; fila: [M10, M03]
+    4. executa M10; libera: M11; fila: [M03, M11]
+    5. executa M03; libera: M04, M05; fila: [M11, M04, M05]
+    6. executa M11; libera: M16; fila: [M04, M05, M16]
+    7. executa M04; libera: -; fila: [M05, M16]
+    8. executa M05; libera: M06; fila: [M16, M06]
+    9. executa M16; libera: M17; fila: [M06, M17]
+   10. executa M06; libera: M07; fila: [M17, M07]
+   11. executa M17; libera: -; fila: [M07]
+   12. executa M07; libera: M08; fila: [M08]
+   13. executa M08; libera: M12; fila: [M12]
+   14. executa M12; libera: M13; fila: [M13]
+   15. executa M13; libera: M14; fila: [M14]
+   16. executa M14; libera: M15, M18; fila: [M15, M18]
+   17. executa M15; libera: -; fila: [M18]
+   18. executa M18; libera: M19; fila: [M19]
+   19. executa M19; libera: M20; fila: [M20]
+   20. executa M20; libera: M21; fila: [M21]
+   21. executa M21; libera: M22; fila: [M22]
+   22. executa M22; libera: M23; fila: [M23]
+   23. executa M23; libera: M24; fila: [M24]
+   24. executa M24; libera: -; fila: []
+
+Sequência válida de execução:
+  Pos  ID   Atividade
+    1  M01  Agendamento da recepcao
+    2  M09  Recebimento do pedido do cliente
+    3  M02  Chegada do veiculo ao CD
+    4  M10  Analise de credito
+    5  M03  Descarga da mercadoria
+    6  M11  Liberacao do pedido
+    7  M04  Conferencia fisica
+    8  M05  Conferencia fiscal (NF-e de entrada)
+    9  M16  Roteirizacao
+   10  M06  Registro no WMS
+   11  M17  Alocacao de veiculo e motorista
+   12  M07  Etiquetagem
+   13  M08  Armazenamento
+   14  M12  Separacao (picking)
+   15  M13  Conferencia da separacao
+   16  M14  Embalagem
+   17  M15  Emissao da NF-e de saida
+   18  M18  Carregamento
+   19  M19  Emissao do MDF-e
+   20  M20  Despacho
+   21  M21  Rastreamento em transito
+   22  M22  Entrega ao cliente
+   23  M23  Comprovante de entrega
+   24  M24  Faturamento e baixa do pedido
+Verificação: 28/28 dependências respeitadas — ordem VÁLIDA.
+Tempo de execução: 0.087 ms
+
+--- Busca em profundidade (DFS) ---
+Passo a passo:
+  Nova busca a partir de M01
+    M01 -> M02: visita M02
+      M02 -> M03: visita M03
+        M03 -> M04: visita M04
+          M04 -> M06: visita M06
+            M06 -> M07: visita M07
+              M07 -> M08: visita M08
+                M08 -> M12: visita M12
+                  M12 -> M13: visita M13
+                    M13 -> M14: visita M14
+                      M14 -> M15: visita M15
+                        M15 -> M19: visita M19
+                          M19 -> M20: visita M20
+                            M20 -> M21: visita M21
+                              M21 -> M22: visita M22
+                                M22 -> M23: visita M23
+                                  M23 -> M24: visita M24
+                                  M24 finalizado (posição 1)
+                                M23 finalizado (posição 2)
+                              M22 finalizado (posição 3)
+                            M21 finalizado (posição 4)
+                          M20 finalizado (posição 5)
+                        M19 finalizado (posição 6)
+                      M15 finalizado (posição 7)
+                      M14 -> M18: visita M18
+                      M18 finalizado (posição 8)
+                    M14 finalizado (posição 9)
+                  M13 finalizado (posição 10)
+                M12 finalizado (posição 11)
+              M08 finalizado (posição 12)
+            M07 finalizado (posição 13)
+          M06 finalizado (posição 14)
+        M04 finalizado (posição 15)
+        M03 -> M05: visita M05
+        M05 finalizado (posição 16)
+      M03 finalizado (posição 17)
+    M02 finalizado (posição 18)
+  M01 finalizado (posição 19)
+  Nova busca a partir de M09
+    M09 -> M10: visita M10
+      M10 -> M11: visita M11
+        M11 -> M16: visita M16
+          M16 -> M17: visita M17
+          M17 finalizado (posição 20)
+        M16 finalizado (posição 21)
+      M11 finalizado (posição 22)
+    M10 finalizado (posição 23)
+  M09 finalizado (posição 24)
+  Ordem topológica = ordem de finalização invertida
+
+Sequência válida de execução:
+  Pos  ID   Atividade
+    1  M09  Recebimento do pedido do cliente
+    2  M10  Analise de credito
+    3  M11  Liberacao do pedido
+    4  M16  Roteirizacao
+    5  M17  Alocacao de veiculo e motorista
+    6  M01  Agendamento da recepcao
+    7  M02  Chegada do veiculo ao CD
+    8  M03  Descarga da mercadoria
+    9  M05  Conferencia fiscal (NF-e de entrada)
+   10  M04  Conferencia fisica
+   11  M06  Registro no WMS
+   12  M07  Etiquetagem
+   13  M08  Armazenamento
+   14  M12  Separacao (picking)
+   15  M13  Conferencia da separacao
+   16  M14  Embalagem
+   17  M18  Carregamento
+   18  M15  Emissao da NF-e de saida
+   19  M19  Emissao do MDF-e
+   20  M20  Despacho
+   21  M21  Rastreamento em transito
+   22  M22  Entrega ao cliente
+   23  M23  Comprovante de entrega
+   24  M24  Faturamento e baixa do pedido
+Verificação: 28/28 dependências respeitadas — ordem VÁLIDA.
+Tempo de execução: 0.045 ms
+
+--- Comparação ---
+Kahn: M01 -> M09 -> M02 -> M10 -> M03 -> M11 -> M04 -> M05 -> M16 -> M06 -> M17 -> M07 -> M08 -> M12 -> M13 -> M14 -> M15 -> M18 -> M19 -> M20 -> M21 -> M22 -> M23 -> M24
+DFS : M09 -> M10 -> M11 -> M16 -> M17 -> M01 -> M02 -> M03 -> M05 -> M04 -> M06 -> M07 -> M08 -> M12 -> M13 -> M14 -> M18 -> M15 -> M19 -> M20 -> M21 -> M22 -> M23 -> M24
+As ordens são diferentes, mas ambas são válidas: um DAG pode ter várias ordenações topológicas.
+Tempo: Kahn 0.087 ms | DFS 0.045 ms (ambos O(V + E))
+
+--- Etapas paralelas (atividades na mesma etapa podem ocorrer ao mesmo tempo) ---
+  Etapa  1: M01 (Agendamento da recepcao), M09 (Recebimento do pedido do cliente)
+  Etapa  2: M02 (Chegada do veiculo ao CD), M10 (Analise de credito)
+  Etapa  3: M03 (Descarga da mercadoria), M11 (Liberacao do pedido)
+  Etapa  4: M04 (Conferencia fisica), M05 (Conferencia fiscal (NF-e de entrada)), M16 (Roteirizacao)
+  Etapa  5: M06 (Registro no WMS), M17 (Alocacao de veiculo e motorista)
+  Etapa  6: M07 (Etiquetagem)
+  Etapa  7: M08 (Armazenamento)
+  Etapa  8: M12 (Separacao (picking))
+  Etapa  9: M13 (Conferencia da separacao)
+  Etapa 10: M14 (Embalagem)
+  Etapa 11: M15 (Emissao da NF-e de saida), M18 (Carregamento)
+  Etapa 12: M19 (Emissao do MDF-e)
+  Etapa 13: M20 (Despacho)
+  Etapa 14: M21 (Rastreamento em transito)
+  Etapa 15: M22 (Entrega ao cliente)
+  Etapa 16: M23 (Comprovante de entrega)
+  Etapa 17: M24 (Faturamento e baixa do pedido)
+Número mínimo de etapas sequenciais: 17
+
